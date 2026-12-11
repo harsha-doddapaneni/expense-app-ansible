@@ -39,6 +39,14 @@
       dest: /app
       remote_src: yes
 
+  - name: enable MySQL public key retrieval
+    ansible.builtin.replace:
+      path: /app/TransactionService.js
+      regexp: 'connectTimeout\s*:\s*5000'
+      replace: |
+        connectTimeout     : 5000,
+        allowPublicKeyRetrieval: true
+
   - name: install dependencies
     ansible.builtin.command: npm install
     args:
