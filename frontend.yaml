@@ -22,12 +22,12 @@
 
   - name: download the frontend code
     ansible.builtin.get_url:
-      url: https://expense-builds.s3.us-east-1.amazonaws.com/expense-frontend-v2.zip
-      dest: /tmp/frontend.zip
+      url: https://raw.githubusercontent.com/daws-92s/expense-documentation/refs/heads/main/artifacts/expense-backend-v5.tar.gz
+      dest: /tmp/frontend.tar.gz
 
   - name: extract the code
     ansible.builtin.unarchive:
-      src: /tmp/frontend.zip #by default ansible thinks this is in ansible server
+      src: /tmp/frontend.tar.gz #by default ansible thinks this is in ansible server
       dest: /usr/share/nginx/html
       remote_src: yes
 

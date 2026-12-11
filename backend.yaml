@@ -3,13 +3,13 @@
   become: yes
   vars:
     mysql_root_password: ExpenseApp@1
-    login_host: mysql.daws81s.online
+    login_host: mysql.doddapaneni.online
   tasks:
   - name: disable default nodejs
     ansible.builtin.command: dnf module disable nodejs -y
 
   - name: enable nodejs 20
-    ansible.builtin.command: dnf module enable nodejs:20 -y
+    ansible.builtin.command: dnf module enable nodejs:24 -y
 
   - name: install nodejs
     ansible.builtin.package:
@@ -30,12 +30,12 @@
 
   - name: download the backend code
     ansible.builtin.get_url:
-      url: https://expense-builds.s3.us-east-1.amazonaws.com/expense-backend-v2.zip
-      dest: /tmp/backend.zip
+      url: https://raw.githubusercontent.com/daws-92s/expense-documentation/refs/heads/main/artifacts/expense-backend-v5.tar.gz
+      dest: /tmp/backend.tar.gz
 
   - name: extract the code
     ansible.builtin.unarchive:
-      src: /tmp/backend.zip #by default ansible thinks this is in ansible server
+      src: /tmp/backend.tar.gz #by default ansible thinks this is in ansible server
       dest: /app
       remote_src: yes
 
